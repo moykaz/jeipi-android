@@ -11,7 +11,7 @@ package config
 object BuildTimeConfig {
     const val APPLICATION_ID = "com.jeipi.chat"
     const val APPLICATION_NAME = "JeiPi"
-    val METADATA_HOST_REVERSED: String? = null
+    val METADATA_HOST_REVERSED: String? = "com.jeipi"
     val OAUTH_CLIENT_URL_PATH: String? = "apps/android"
     val URL_WEBSITE: String? = "https://jeipi.com"
     val URL_LOGO: String? = null
