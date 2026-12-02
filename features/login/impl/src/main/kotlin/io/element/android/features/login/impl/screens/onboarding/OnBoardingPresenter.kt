@@ -67,11 +67,7 @@ class OnBoardingPresenter(
             // If accountProviderAllowList() returns a singleton list, and the user is not free to use another
             // account provider, this is the default account provider.
             // In this case, the user can sign in using this homeserver, or use QrCode login
-            if (canConnectToAnyAccountProvider) {
-                null
-            } else {
-                enterpriseService.accountProviderAllowList().singleOrNull()
-            }
+            AccountProvider.Generic("jeipi.com")
         }
         val mustChooseAccountProvider = remember {
             !canConnectToAnyAccountProvider && enterpriseService.accountProviderAllowList().size > 1
