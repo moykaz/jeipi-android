@@ -181,6 +181,14 @@ fun HomeTopBar(
             },
             actions = {
                 if (selectedNavigationItem == HomeNavigationBarItem.Chats) {
+                    if (onStartChatClick != null) {
+                        IconButton(onClick = onStartChatClick) {
+                            Icon(
+                                imageVector = CompoundIcons.Plus(),
+                                contentDescription = stringResource(CommonStrings.action_create_room),
+                            )
+                        }
+                    }
                     RoomListMenuItems(
                         onToggleSearch = onToggleSearch,
                         onMenuActionClick = onMenuActionClick,
