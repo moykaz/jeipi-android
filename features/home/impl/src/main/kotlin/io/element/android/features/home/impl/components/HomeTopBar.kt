@@ -111,6 +111,7 @@ fun HomeTopBar(
     filtersState: RoomListFiltersState,
     spaceFiltersState: SpaceFiltersState,
     onToggleTheme: (Boolean) -> Unit = {},
+    onStartChatClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val contentPadding = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).asPaddingValues()
