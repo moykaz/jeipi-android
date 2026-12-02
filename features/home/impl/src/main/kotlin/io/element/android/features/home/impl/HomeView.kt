@@ -219,6 +219,7 @@ private fun HomeScaffold(
                 onMenuActionClick = onMenuActionClick,
                 onOpenSettings = onOpenSettings,
                 onToggleTheme = { isLight -> state.eventSink(HomeEvent.SetDarkTheme(isLight)) },
+                onStartChatClick = if (!state.isProfessionalMode) onStartChatClick else null,
                 onAccountSwitch = { sessionId ->
                     // The user has switched account by swiping their avatar, so they know the gesture.
                     state.eventSink(HomeEvent.DismissSwipeAvatarAnnouncement)
