@@ -83,21 +83,9 @@ fun ElementLogoAtom(
         )
         Image(
             modifier = Modifier
-                .size(size.logoSize)
-                // Do the same double shadow than on Figma...
-                .shadow(
-                    elevation = 35.dp,
-                    clip = false,
-                    shape = CircleShape,
-                    ambientColor = logoShadowColor,
-                )
-                .shadow(
-                    elevation = 35.dp,
-                    clip = false,
-                    shape = CircleShape,
-                    ambientColor = Color(0x80000000),
-                ),
-            painter = painterResource(id = R.drawable.element_logo),
+                .size(size.outerSize)
+                .clip(RoundedCornerShape(size.cornerRadius)),
+            painter = painterResource(id = R.drawable.jeipi_logo),
             contentDescription = null
         )
     }
