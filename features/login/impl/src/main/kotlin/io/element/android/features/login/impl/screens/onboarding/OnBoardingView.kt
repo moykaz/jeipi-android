@@ -320,7 +320,7 @@ private fun OnBoardingButtons(
             )
         } else {
             GradientOutlineButton(
-                text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
+                text = stringResource(id = signInButtonStringRes),
                 onClick = {
                     state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider))
                 },
