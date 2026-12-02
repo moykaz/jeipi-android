@@ -232,8 +232,10 @@ private fun OnBoardingContent(state: OnBoardingState) {
             ) {
                 Text(
                     text = stringResource(id = R.string.screen_onboarding_welcome_title),
-                    color = ElementTheme.colors.textPrimary,
-                    style = ElementTheme.typography.fontHeadingLgBold,
+                    style = ElementTheme.typography.fontHeadingLgBold.copy(
+                        brush = Brush.horizontalGradient(listOf(Color(0xFF4F7BFF), Color(0xFFFF4FD8))),
+                        fontSize = 44.sp,
+                    ),
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
