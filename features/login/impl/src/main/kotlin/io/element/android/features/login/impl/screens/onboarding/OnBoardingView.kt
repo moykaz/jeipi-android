@@ -300,9 +300,9 @@ private fun OnBoardingButtons(
             CommonStrings.action_continue
         }
         if (state.canLoginWithQrCode) {
-            Button(
+            GradientOutlineButton(
                 text = stringResource(id = R.string.screen_onboarding_sign_in_with_qr_code),
-                leadingIcon = IconSource.Vector(CompoundIcons.QrCode()),
+                leadingIcon = CompoundIcons.QrCode(),
                 onClick = onSignInWithQrCode,
                 modifier = Modifier.fillMaxWidth()
             )
