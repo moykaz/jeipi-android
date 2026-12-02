@@ -309,7 +309,7 @@ private fun OnBoardingButtons(
         }
         val defaultAccountProvider = state.defaultAccountProvider
         if (defaultAccountProvider == null) {
-            Button(
+            GradientOutlineButton(
                 text = stringResource(id = signInButtonStringRes),
                 onClick = {
                     onSignIn(state.mustChooseAccountProvider)
@@ -319,9 +319,8 @@ private fun OnBoardingButtons(
                     .testTag(TestTags.onBoardingSignIn)
             )
         } else {
-            Button(
+            GradientOutlineButton(
                 text = stringResource(id = R.string.screen_onboarding_sign_in_to, defaultAccountProvider.friendlyServerName()),
-                showProgress = isLoading,
                 onClick = {
                     state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider))
                 },
