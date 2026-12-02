@@ -330,11 +330,15 @@ private fun OnBoardingButtons(
             )
         }
         if (state.canCreateAccount) {
-            TextButton(
+            Text(
                 text = stringResource(id = R.string.screen_onboarding_sign_up),
-                onClick = onCreateAccount,
+                color = Color.Black,
+                style = ElementTheme.typography.fontBodyLgMedium,
+                textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clickable(role = Role.Button, onClick = onCreateAccount)
+                    .padding(vertical = 16.dp)
             )
         }
         if (state.isAddingAccount.not()) {
