@@ -25,6 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -353,7 +356,43 @@ private fun OnBoardingButtons(
         }
     }
 }
-
+@Composable
+private fun GradientOutlineButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    leadingIcon: ImageVector? = null,
+    enabled: Boolean = true,
+) {
+    Row(
+        modifier = modifier
+            .height(52.dp)
+            .clip(CircleShape)
+            .border(
+                1.5.dp,
+                Brush.horizontalGradient(listOf(Color(0xFF4F7BFF), Color(0xFFFF4FD8))),
+                CircleShape,
+            )
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (leadingIcon != null) {
+            Icon(
+                imageVector = leadingIcon,
+                contentDescription = null,
+                tint = Color.Black,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        Text(
+            text = text,
+            color = Color.Black,
+            style = ElementTheme.typography.fontBodyLgMedium,
+        )
+    }
+}
 @PreviewsDayNight
 @Composable
 internal fun OnBoardingViewPreview(
