@@ -188,17 +188,14 @@ private fun ButtonInternal(
     // Apply the same shape to all buttons, so that the focus ring is consistent across styles.
     val shape = RoundedCornerShape(percent = 50)
 
+    val gradientBrush = androidx.compose.ui.graphics.Brush.horizontalGradient(
+        listOf(androidx.compose.ui.graphics.Color(0xFF4F7BFF), androidx.compose.ui.graphics.Color(0xFFFF4FD8))
+    )
     val border = when (style) {
-        ButtonStyle.Filled -> null
-        ButtonStyle.Outlined -> BorderStroke(
-            width = 1.dp,
-            color = if (destructive) {
-                ElementTheme.colors.borderCriticalPrimary.copy(
-                    alpha = if (enabled) 1f else 0.5f
-                )
-            } else {
-                ElementTheme.colors.borderInteractiveSecondary
-            }
+        ButtonStyle.Filled -> BorderStroke(1.dp, gradientBrush)
+        ButtonStyle.Outlined -> BorderStroke(1.dp, gradientBrush)
+        ButtonStyle.Text -> null
+    }
         )
         ButtonStyle.Text -> null
     }
@@ -314,8 +311,8 @@ internal enum class ButtonStyle {
     @Composable
     fun getColors(destructive: Boolean): ButtonColors = when (this) {
         Filled -> ButtonDefaults.filledTonalButtonColors(
-            containerColor = getPrimaryColor(destructive),
-            contentColor = ElementTheme.materialColors.onPrimary,
+            containerColor = Color.Transparent,
+            contentColor = Color.Black,
             disabledContainerColor = if (destructive) {
                 ElementTheme.colors.bgCriticalPrimary.copy(alpha = 0.5f)
             } else {
