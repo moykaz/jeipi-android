@@ -196,9 +196,6 @@ private fun ButtonInternal(
         ButtonStyle.Outlined -> BorderStroke(1.dp, gradientBrush)
         ButtonStyle.Text -> null
     }
-        )
-        ButtonStyle.Text -> null
-    }
 
     // Reduce outerStrokeInset on Filled buttons so that it's displayed around the button
     val outerStrokeInset = when (style) {
