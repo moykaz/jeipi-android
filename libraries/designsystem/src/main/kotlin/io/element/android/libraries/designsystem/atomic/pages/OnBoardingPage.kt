@@ -51,12 +51,10 @@ fun OnBoardingPage(
     ) {
         // BG
         if (renderBackground) {
-            Image(
+            Box(
                 modifier = Modifier
-                    .fillMaxSize(),
-                painter = painterResource(id = R.drawable.onboarding_bg),
-                contentScale = ContentScale.Crop,
-                contentDescription = null,
+                    .fillMaxSize()
+                    .background(Color.White)
             )
         }
         Column(
