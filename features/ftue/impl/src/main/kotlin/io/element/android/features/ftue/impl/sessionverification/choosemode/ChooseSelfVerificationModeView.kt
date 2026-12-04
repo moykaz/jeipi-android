@@ -76,12 +76,41 @@ fun ChooseSelfVerificationModeView(
             )
         },
         header = {
-            IconTitleSubtitleMolecule(
-                modifier = Modifier.padding(bottom = 16.dp),
-                iconStyle = BigIcon.Style.Default(CompoundIcons.LockSolid()),
-                title = stringResource(id = R.string.screen_identity_confirmation_title),
-                subTitle = stringResource(id = R.string.screen_identity_confirmation_subtitle)
-            )
+            Column(
+                modifier = Modifier
+                    .padding(bottom = 16.dp)
+                    .fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .clip(CircleShape)
+                        .background(Brush.horizontalGradient(listOf(Color(0xFF4F7BFF), Color(0xFFFF4FD8)))),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = CompoundIcons.LockSolid(),
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(36.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(id = R.string.screen_identity_confirmation_title),
+                    style = ElementTheme.typography.fontHeadingMdBold,
+                    color = ElementTheme.colors.textPrimary,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(id = R.string.screen_identity_confirmation_subtitle),
+                    style = ElementTheme.typography.fontBodyMdRegular,
+                    color = ElementTheme.colors.textSecondary,
+                    textAlign = TextAlign.Center,
+                )
+            }
         },
         isScrollable = true,
         footer = {
