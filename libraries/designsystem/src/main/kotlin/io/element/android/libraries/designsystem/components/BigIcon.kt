@@ -109,7 +109,14 @@ object BigIcon {
             modifier = modifier
                 .size(64.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(backgroundColor),
+                .background(backgroundColor)
+                .then(
+                    if (useGradient) {
+                        Modifier.background(Brush.horizontalGradient(listOf(Color(0xFF4F7BFF), Color(0xFFFF4FD8))))
+                    } else {
+                        Modifier
+                    }
+                ),
             contentAlignment = Alignment.Center,
         ) {
             val icon = when (style) {
