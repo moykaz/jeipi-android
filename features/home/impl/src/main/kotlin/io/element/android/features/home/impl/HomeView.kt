@@ -124,6 +124,8 @@ fun HomeView(
 
         leaveRoomView()
 
+        UpdateCheckDialog()
+
         HomeScaffold(
             state = homeState,
             onSetUpRecoveryClick = onSetUpRecoveryClick,
