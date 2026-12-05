@@ -119,11 +119,12 @@ class RoomListDataSource(
     }
 
     private val lastReadChecks = java.util.concurrent.ConcurrentHashMap<RoomId, Long>()
+    private val readCheckSemaphore = kotlinx.coroutines.sync.Semaphore(1)
 
     private fun shouldCheckRead(roomId: RoomId): Boolean {
         val now = System.currentTimeMillis()
         val last = lastReadChecks[roomId] ?: 0L
-        if (now - last < 60_000L) return false
+        if (now - last < 15_000L) return false
         lastReadChecks[roomId] = now
         return true
     }
@@ -149,8 +150,12 @@ class RoomListDataSource(
                 .filter { shouldCheckRead(it.roomId) }
                 .forEach { summary ->
                     launch {
-                        delay(3000)
-                        checkReadStatus(summary.roomId)
+                        readCheckSemaphore.acquire()
+                        try {
+                            checkReadStatus(summary.roomId)
+                        } finally {
+                            readCheckSemaphore.release()
+                        }
                     }
                 }
         }
