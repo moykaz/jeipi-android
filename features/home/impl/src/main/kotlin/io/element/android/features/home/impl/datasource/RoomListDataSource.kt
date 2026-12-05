@@ -124,7 +124,7 @@ class RoomListDataSource(
     private fun shouldCheckRead(roomId: RoomId): Boolean {
         val now = System.currentTimeMillis()
         val last = lastReadChecks[roomId] ?: 0L
-        if (now - last < 15_000L) return false
+        if (now - last < 4_000L) return false
         lastReadChecks[roomId] = now
         return true
     }
@@ -137,27 +137,31 @@ class RoomListDataSource(
             delay(SUBSCRIBE_TO_VISIBLE_ROOMS_DEBOUNCE_IN_MILLIS)
 
             if (range.isEmpty()) return@launch
-            val currentRoomList = roomSummariesFlow.first()
+            val firstList = roomSummariesFlow.first()
             // Use extended range to 'prefetch' the next rooms info
             val midExtendedRangeSize = EXTENDED_VISIBILITY_RANGE_SIZE / 2
             val extendedRange = range.first until range.last + midExtendedRangeSize
             val roomIds = extendedRange.mapNotNull { index ->
-                currentRoomList.getOrNull(index)?.roomId
+                firstList.getOrNull(index)?.roomId
             }
             roomListService.subscribeToVisibleRooms(roomIds)
-            range.mapNotNull { currentRoomList.getOrNull(it) }
-                .filter { (it.latestEvent as? io.element.android.features.home.impl.model.LatestEvent.Synced)?.isOwn == true && readRoomIds.value[it.roomId] != it.timestamp }
-                .filter { shouldCheckRead(it.roomId) }
-                .forEach { summary ->
-                    launch {
-                        readCheckSemaphore.acquire()
-                        try {
-                            checkReadStatus(summary.roomId)
-                        } finally {
-                            readCheckSemaphore.release()
+            while (true) {
+                val currentRoomList = roomSummariesFlow.first()
+                range.mapNotNull { currentRoomList.getOrNull(it) }
+                    .filter { (it.latestEvent as? io.element.android.features.home.impl.model.LatestEvent.Synced)?.isOwn == true && readRoomIds.value[it.roomId] != it.timestamp }
+                    .filter { shouldCheckRead(it.roomId) }
+                    .forEach { summary ->
+                        launch {
+                            readCheckSemaphore.acquire()
+                            try {
+                                checkReadStatus(summary.roomId)
+                            } finally {
+                                readCheckSemaphore.release()
+                            }
                         }
                     }
-                }
+                delay(5_000L)
+            }
         }
     }
 
