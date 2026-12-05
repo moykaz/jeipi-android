@@ -139,7 +139,7 @@ object BigIcon {
             }
             Icon(
                 modifier = Modifier.size(32.dp),
-                tint = iconTint,
+                tint = if (useGradient) Color.White else iconTint,
                 imageVector = icon,
                 contentDescription = contentDescription
             )
