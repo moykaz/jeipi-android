@@ -337,7 +337,13 @@ private fun OnBoardingButtons(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(role = Role.Button, onClick = onCreateAccount)
+                    .clickable(role = Role.Button) {
+                        if (defaultAccountProvider != null) {
+                            state.eventSink(OnBoardingEvent.OnSignIn(defaultAccountProvider))
+                        } else {
+                            onCreateAccount()
+                        }
+                    }
                     .padding(vertical = 16.dp)
             )
         }
