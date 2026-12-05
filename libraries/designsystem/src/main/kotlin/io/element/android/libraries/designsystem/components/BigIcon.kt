@@ -92,6 +92,7 @@ object BigIcon {
         style: Style,
         modifier: Modifier = Modifier,
     ) {
+        val useGradient = (style is Style.Default && !style.useCriticalTint) || style == Style.SuccessSolid
         val backgroundColor = when (style) {
             is Style.Default -> if (style.useCriticalTint) {
                 ElementTheme.colors.bgCriticalSubtle
