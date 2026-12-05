@@ -276,6 +276,7 @@ private fun ColumnScope.GeneralSection(
             onClick = onOpenLabs,
         )
     }
+    UpdateCheckListItem()
     ListItem(
         content = { Text(stringResource(id = CommonStrings.common_about)) },
         leadingContent = ListItemContent.Icon(IconSource.Vector(CompoundIcons.Info())),
