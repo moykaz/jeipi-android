@@ -123,7 +123,7 @@ internal fun IncomingCallScreen(
                 onClick = onCancel,
                 icon = CompoundIcons.EndCall(),
                 title = stringResource(CommonStrings.action_reject),
-                color = Color.White,
+                backgroundColor = Color(0xFFFF3B30),
                 borderColor = ElementTheme.colors.borderCriticalSubtle
             )
         }
