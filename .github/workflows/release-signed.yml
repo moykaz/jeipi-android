@@ -26,7 +26,8 @@ jobs:
       - name: Assemble release APK
         env:
           GIPHY_API_KEY: ${{ secrets.GIPHY_API_KEY }}
-        run: ./gradlew assembleGplayRelease -PdisableLintVital=true --stacktrace --no-configuration-cache
+        run: ./gradlew assembleGplayRelease --stacktrace --no-configuration-cache
+      - name: Sign APKs
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
