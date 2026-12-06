@@ -8,6 +8,7 @@
 
 package io.element.android.features.call.impl.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +38,6 @@ import io.element.android.compound.theme.ElementTheme
 import io.element.android.compound.tokens.generated.CompoundIcons
 import io.element.android.features.call.impl.R
 import io.element.android.features.call.impl.notifications.CallNotificationData
-import io.element.android.libraries.designsystem.background.OnboardingBackground
 import io.element.android.libraries.designsystem.components.avatar.Avatar
 import io.element.android.libraries.designsystem.components.avatar.AvatarData
 import io.element.android.libraries.designsystem.components.avatar.AvatarSize
@@ -57,9 +57,10 @@ internal fun IncomingCallScreen(
     onAnswer: (CallNotificationData) -> Unit,
     onCancel: () -> Unit,
 ) {
-    OnboardingBackground()
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0E1621)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Bottom
     ) {
@@ -83,13 +84,14 @@ internal fun IncomingCallScreen(
             Text(
                 text = notificationData.senderName ?: notificationData.senderId.value,
                 style = ElementTheme.typography.fontHeadingMdBold,
+                color = Color.White,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.screen_incoming_call_subtitle_android),
                 style = ElementTheme.typography.fontBodyLgRegular,
-                color = ElementTheme.colors.textSecondary,
+                color = Color(0xFFAAB4C0),
                 textAlign = TextAlign.Center,
             )
         }
@@ -102,7 +104,7 @@ internal fun IncomingCallScreen(
                 onClick = { onAnswer(notificationData) },
                 icon = if (notificationData.audioOnly) CompoundIcons.VoiceCallSolid() else CompoundIcons.VideoCallSolid(),
                 title = stringResource(CommonStrings.action_accept),
-                backgroundColor = ElementTheme.colors.iconSuccessPrimary,
+                backgroundColor = Color(0xFF34C759),
                 borderColor = ElementTheme.colors.borderSuccessSubtle
             )
             ActionButton(
@@ -110,7 +112,7 @@ internal fun IncomingCallScreen(
                 onClick = onCancel,
                 icon = CompoundIcons.EndCall(),
                 title = stringResource(CommonStrings.action_reject),
-                backgroundColor = ElementTheme.colors.iconCriticalPrimary,
+                color = Color.White,
                 borderColor = ElementTheme.colors.borderCriticalSubtle
             )
         }
