@@ -22,9 +22,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -55,16 +57,14 @@ fun NotificationsOptInView(
 ) {
     BackHandler(onBack = onBack)
 
-    HeaderFooterPage(
-        modifier = modifier
-            .statusBarsPadding()
-            .fillMaxSize(),
-        background = { OnboardingBackground() },
-        header = { NotificationsOptInHeader(modifier = Modifier.padding(top = 60.dp, bottom = 28.dp)) },
-        footer = { NotificationsOptInFooter(state) },
-    ) {
-        NotificationsOptInContent()
+    LaunchedEffect(Unit) {
+        state.eventSink(NotificationsOptInEvent.ContinueClicked)
     }
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color(0xFF0E1621))
+    )
 }
 
 @Composable
