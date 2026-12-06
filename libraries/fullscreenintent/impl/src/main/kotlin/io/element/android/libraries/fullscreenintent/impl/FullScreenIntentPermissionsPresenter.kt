@@ -13,6 +13,7 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,6 +57,16 @@ class FullScreenIntentPermissionsPresenter(
         prefs[booleanPreferencesKey(PREF_KEY_FULL_SCREEN_INTENT_BANNER_DISMISSED)] ?: false
     }
 
+    private val autoRequestedFlow = dataStore.data.map { prefs ->
+        prefs[booleanPreferencesKey("PREF_KEY_FULL_SCREEN_INTENT_AUTO_REQUESTED")] ?: false
+    }
+
+    private suspend fun markAutoRequested() {
+        dataStore.edit { prefs ->
+            prefs[booleanPreferencesKey("PREF_KEY_FULL_SCREEN_INTENT_AUTO_REQUESTED")] = true
+        }
+    }
+
     private suspend fun dismissFullScreenIntentBanner() {
         dataStore.edit { prefs ->
             prefs[booleanPreferencesKey(PREF_KEY_FULL_SCREEN_INTENT_BANNER_DISMISSED)] = true
@@ -67,11 +78,19 @@ class FullScreenIntentPermissionsPresenter(
         val coroutineScope = rememberCoroutineScope()
         var isGranted by remember { mutableStateOf(notificationManagerCompat.canUseFullScreenIntent()) }
         val isBannerDismissed by isFullScreenIntentBannerDismissed.collectAsState(initial = true)
+        val isAutoRequested by autoRequestedFlow.collectAsState(initial = true)
 
         // The permission can be granted from the system settings, so check it again when the user comes back to the app.
         LifecycleResumeEffect(Unit) {
             isGranted = notificationManagerCompat.canUseFullScreenIntent()
             onPauseOrDispose {}
+        }
+
+        LaunchedEffect(isAutoRequested, isGranted) {
+            if (!isAutoRequested && !isGranted) {
+                markAutoRequested()
+                openFullScreenIntentSettings()
+            }
         }
 
         fun handleEvent(event: FullScreenIntentPermissionsEvent) {
