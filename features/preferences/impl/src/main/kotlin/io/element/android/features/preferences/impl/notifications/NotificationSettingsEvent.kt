@@ -35,4 +35,5 @@ sealed interface NotificationSettingsEvent {
     data class SelectCallRingtonePreset(val sound: NotificationSound) : NotificationSettingsEvent
     data object LaunchCallRingtonePicker : NotificationSettingsEvent
     data class ToggleShowAllActivityInRoomList(val newValue: Boolean) : NotificationSettingsEvent
+    data class SetFullScreenCallsEnabled(val enabled: Boolean) : NotificationSettingsEvent
 }
