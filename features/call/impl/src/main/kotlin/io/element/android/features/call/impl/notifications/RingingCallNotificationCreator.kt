@@ -31,6 +31,8 @@ import io.element.android.libraries.matrix.api.core.SessionId
 import io.element.android.libraries.matrix.api.core.UserId
 import io.element.android.libraries.matrixmedia.api.ImageLoaderHolder
 import io.element.android.libraries.push.api.notifications.NotificationBitmapLoader
+import io.element.android.libraries.preferences.api.store.AppPreferencesStore
+import kotlinx.coroutines.flow.first
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -42,6 +44,7 @@ class RingingCallNotificationCreator(
     private val matrixClientProvider: MatrixClientProvider,
     private val imageLoaderHolder: ImageLoaderHolder,
     private val notificationBitmapLoader: NotificationBitmapLoader,
+    private val appPreferencesStore: AppPreferencesStore,
 ) {
     companion object {
         /**
@@ -146,6 +149,8 @@ class RingingCallNotificationCreator(
             false
         )
 
+        val fullScreenEnabled = appPreferencesStore.isFullScreenCallsEnabledFlow().first()
+
         return NotificationCompat.Builder(context, notificationChannelId)
             .setSmallIcon(CommonDrawables.ic_notification)
             .setPriority(NotificationCompat.PRIORITY_MAX)
@@ -166,7 +171,9 @@ class RingingCallNotificationCreator(
             .setTimeoutAfter(ElementCallConfig.RINGING_CALL_DURATION_SECONDS.seconds.inWholeMilliseconds)
             .setContentIntent(answerIntent)
             .setDeleteIntent(declineIntent)
-            .setFullScreenIntent(fullScreenIntent, true)
+            .apply {
+                if (fullScreenEnabled) setFullScreenIntent(fullScreenIntent, true)
+            }
             .build()
             .apply {
                 flags = flags.or(Notification.FLAG_INSISTENT)
