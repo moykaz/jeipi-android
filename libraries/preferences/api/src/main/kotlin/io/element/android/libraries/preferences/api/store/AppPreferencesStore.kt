@@ -151,6 +151,11 @@ interface AppPreferencesStore {
     fun isProfessionalModeFlow(): Flow<Boolean>
 
     suspend fun setProfessionalMode(enabled: Boolean)
+
+    /** Показывать ли входящий звонок на весь экран на заблокированном экране; по умолчанию true. */
+    fun isFullScreenCallsEnabledFlow(): Flow<Boolean>
+
+    suspend fun setFullScreenCallsEnabled(enabled: Boolean)
     /** Erases every app preference, so they all fall back to their defaults. */
     suspend fun reset()
 }
