@@ -210,6 +210,8 @@ class NotificationSettingsPresenter(
                 .collect { value = it }
         }
 
+        val fullScreenCallsEnabled by remember { appPreferencesStore.isFullScreenCallsEnabledFlow() }.collectAsState(initial = true)
+
         fun handleEvent(event: NotificationSettingsEvent) {
             when (event) {
                 is NotificationSettingsEvent.SetAtRoomNotificationsEnabled -> {
@@ -290,6 +292,9 @@ class NotificationSettingsPresenter(
                 NotificationSettingsEvent.DismissCallRingtoneCopyError -> {
                     callRingtoneCopyError = false
                 }
+                is NotificationSettingsEvent.SetFullScreenCallsEnabled -> localCoroutineScope.launch {
+                    appPreferencesStore.setFullScreenCallsEnabled(event.enabled)
+                }
                 is NotificationSettingsEvent.ToggleShowAllActivityInRoomList -> localCoroutineScope.launch {
                     featureFlagService.setFeatureEnabled(ShowAllActivityInRoomListFeature, event.newValue)
                 }
@@ -322,6 +327,7 @@ class NotificationSettingsPresenter(
             pendingMessageSoundPickerLaunch = pendingMessageSoundPickerLaunch,
             pendingCallRingtonePickerLaunch = pendingCallRingtonePickerLaunch,
             showAllActivityInRoomList = showAllActivityInRoomList,
+            fullScreenCallsEnabled = fullScreenCallsEnabled,
             eventSink = ::handleEvent,
         )
     }
