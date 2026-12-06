@@ -24,6 +24,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.ImageShader
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,10 +63,15 @@ internal fun IncomingCallScreen(
     onAnswer: (CallNotificationData) -> Unit,
     onCancel: () -> Unit,
 ) {
+    val wallpaper = ImageBitmap.imageResource(R.drawable.incoming_call_wallpaper)
+    val wallpaperBrush = remember(wallpaper) {
+        ShaderBrush(ImageShader(wallpaper, TileMode.Repeated, TileMode.Repeated))
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0E1621)),
+            .background(Color(0xFF0E1621))
+            .background(wallpaperBrush),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Bottom
     ) {
