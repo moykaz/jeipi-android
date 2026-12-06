@@ -406,6 +406,12 @@ private fun SoundsPreferenceCategory(state: NotificationSettingsState) {
         if (state.showCallRingtoneDialog) {
             CallRingtoneDialog(state)
         }
+        PreferenceSwitch(
+            title = "Звонок на весь экран",
+            subtitle = "Показывать входящий звонок на весь экран, когда телефон заблокирован",
+            isChecked = state.fullScreenCallsEnabled,
+            onCheckedChange = { state.eventSink(NotificationSettingsEvent.SetFullScreenCallsEnabled(it)) },
+        )
     }
 }
 
