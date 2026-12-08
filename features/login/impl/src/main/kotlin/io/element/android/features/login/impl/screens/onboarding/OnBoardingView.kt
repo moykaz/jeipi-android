@@ -11,6 +11,7 @@ package io.element.android.features.login.impl.screens.onboarding
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -85,6 +86,17 @@ fun OnBoardingView(
     onReportProblem: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (state.loginModeState.loginMode is AsyncData.Loading) {
+        Box(
+            modifier = modifier
+                .fillMaxSize()
+                .background(Color.White),
+            contentAlignment = Alignment.Center,
+        ) {
+            androidx.compose.material3.CircularProgressIndicator(color = Color(0xFF4F7BFF))
+        }
+        return
+    } 
     val loginView = @Composable {
         LoginModeView(
             loginMode = state.loginModeState.loginMode,
