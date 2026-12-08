@@ -309,7 +309,7 @@ internal enum class ButtonStyle {
     fun getColors(destructive: Boolean): ButtonColors = when (this) {
         Filled -> ButtonDefaults.filledTonalButtonColors(
             containerColor = Color.Transparent,
-            contentColor = Color.Black,
+            contentColor = ElementTheme.colors.textPrimary,
             disabledContainerColor = if (destructive) {
                 ElementTheme.colors.bgCriticalPrimary.copy(alpha = 0.5f)
             } else {
